@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#000000">
+  <link rel="shortcut icon" href="favicon.ico">
+  <title>SpawnMasons - Lodges</title>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet">
+  <link href="css/materialize.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+  <style>
+    .era-switcher {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 15, 15, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 5px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .era-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      line-height: 1.2;
+      height: auto;
+      text-transform: none;
+    }
+
+    .era-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .era-btn.active {
+      background: rgb(192, 57, 43);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div>
+      <div class="full">
+        <div class="nav" style="background: rgb(192, 57, 43);">
+          <a id="brandLink" class="brand" href="index.html">SpawnMasons</a>
+          <div id="navLinks" style="display:flex;align-items:center;">
+            <a class="nav-link" href="awards.html">Awards</a>
+            <a class="nav-link" href="lodges.html">Lodges</a>
+            <a class="nav-link" href="leaderboard.html">Leaderboard</a>
+            <a class="nav-link" href="spawn.html">Logo</a>
+          </div>
+        </div>
+
+        <div class="section-header" style="height: auto;">
+          <h2>Lodge Data</h2>
+        </div>
+
+        <div class="graph-container">
+          <canvas id="myChart"></canvas>
+        </div>
+
+        <div class="era-switcher" role="group" aria-label="Lodges Version Switcher">
+          <button class="era-btn" data-era="2019">2019 Q2</button>
+          <button class="era-btn active" data-era="2020">2020</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/Chart.min.js"></script>
+  <script src="js/lodges-chart.js"></script>
+  <script>
+    (function () {
+      const chartInstance = Chart.instances[0];
+      if (!chartInstance) return;
+
+      const allDatasets = chartInstance.data.datasets.map((ds) => ({
+        ...ds,
+        data: [...ds.data]
+      }));
+
+      const brandLink = document.getElementById("brandLink");
+      const navLinks = document.getElementById("navLinks");
+      const eraButtons = document.querySelectorAll(".era-btn[data-era]");
+
+      const ERAS = {
+        "2019": {
+          brandSize: "1.3rem",
+          links: [
+            { text: "Awards", href: "awards.html" },
+            { text: "Lodges", href: "lodges.html" },
+            { text: "Archive", href: "archives.html" }
+          ],
+          datasets: allDatasets.slice(0, 3)
+        },
+        "2020": {
+          brandSize: "1rem",
+          links: [
+            { text: "Awards", href: "awards.html" },
+            { text: "Lodges", href: "lodges.html" },
+            { text: "Leaderboard", href: "leaderboard.html" },
+            { text: "Logo", href: "spawn.html" }
+          ],
+          datasets: allDatasets
+        }
+      };
+
+      function setLodgeEra(eraKey) {
+        const cfg = ERAS[eraKey] || ERAS["2020"];
+
+        brandLink.style.fontSize = cfg.brandSize;
+        navLinks.innerHTML = cfg.links
+          .map((l) => `<a class="nav-link" href="${l.href}">${l.text}</a>`)
+          .join("");
+
+        chartInstance.data.datasets = cfg.datasets;
+        chartInstance.update();
+
+        eraButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.era === eraKey);
+        });
+      }
+
+      eraButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setLodgeEra(btn.dataset.era));
+      });
+    })();
+  </script>
+</body>
+</html>

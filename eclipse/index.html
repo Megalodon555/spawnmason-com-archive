@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Minecraft Map</title>
+    <meta name="generator" content="Mapcrafter 2.4 (v.2.4)"/>
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no"/>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="static/css/style.css"/>
+    <link rel="stylesheet" href="static/leaflet/leaflet.css"/>
+    <script src="static/leaflet/leaflet.js"></script>
+    <style type="text/css">
+    .leaflet-container {
+      background: #DDDDDD;
+    }
+
+    .archive-notice {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 340px);
+      padding: 7px 14px;
+      background: rgba(18, 18, 18, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+
+    .archive-notice-badge {
+      flex-shrink: 0;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: rgb(192, 57, 43);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .archive-notice-close {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 16px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+
+    .archive-notice-close:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .archive-notice {
+        max-width: calc(100vw - 120px);
+        font-size: 11.5px;
+      }
+    }
+    </style>
+
+    <script src="static/js/jquery-2.2.4.min.js"></script>
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <script src="static/js/bootstrap.min.js"></script>
+
+    <script type="text/javascript" src="static/js/util.js"></script>
+    <script type="text/javascript" src="static/js/handler/base.js"></script>
+    <script type="text/javascript" src="static/js/handler/marker.js"></script>
+    <script type="text/javascript" src="static/js/handler/mapselect.js"></script>
+    <script type="text/javascript" src="static/js/handler/poshash.js"></script>
+    <script type="text/javascript" src="static/js/handler/rotationselect.js"></script>
+    <script type="text/javascript" src="static/js/control/base.js"></script>
+    <script type="text/javascript" src="static/js/control/mapselect.js"></script>
+    <script type="text/javascript" src="static/js/control/marker.js"></script>
+    <script type="text/javascript" src="static/js/control/mousepos.js"></script>
+    <script type="text/javascript" src="static/js/control/rotationselect.js"></script>
+    <script type="text/javascript" src="static/js/mapcrafterui.js"></script>
+
+    <script type="text/javascript" src="config.js"></script>
+    <script type="text/javascript" src="markers.js"></script>
+    <script type="text/javascript" src="markers-generated.js"></script>
+    <script type="text/javascript">
+    var Mapcrafter = new MapcrafterUI(CONFIG);
+
+    function init() {
+      Mapcrafter.init();
+
+      Mapcrafter.addControl(new MapSelectControl(), "topright", 1);
+      Mapcrafter.addControl(new RotationSelectControl(), "bottomright", 1);
+      Mapcrafter.addControl(new MousePosControl(), "bottomleft", 1);
+
+      var markers = [];
+      if(typeof MAPCRAFTER_MARKERS !== "undefined")
+        for(var i = 0; i < MAPCRAFTER_MARKERS.length; i++)
+          markers.push(MAPCRAFTER_MARKERS[i]);
+      if(typeof MAPCRAFTER_MARKERS_GENERATED !== "undefined")
+        for(var i = 0; i < MAPCRAFTER_MARKERS_GENERATED.length; i++)
+          markers.push(MAPCRAFTER_MARKERS_GENERATED[i]);
+      if(markers.length > 0)
+        Mapcrafter.addControl(new MarkerControl(markers), "topright", 2);
+    }
+    </script>
+  </head>
+  <body onload="init()">
+    <div class="archive-notice" id="archiveNotice" role="status">
+      <span class="archive-notice-badge">Archive</span>
+      <span>Low-resolution map preview — higher zoom levels and angles were not captured in the Wayback Machine archive.</span>
+      <button type="button" class="archive-notice-close" aria-label="Dismiss notice" onclick="document.getElementById('archiveNotice').style.display='none'">×</button>
+    </div>
+    <div id="mcmap"></div>
+  </body>
+</html>

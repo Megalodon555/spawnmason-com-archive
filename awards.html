@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#000000">
+  <link rel="shortcut icon" href="favicon.ico">
+  <title>SpawnMasons - Awards</title>
+  <link href="css/materialize.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+  <style>
+    .era-switcher {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 15, 15, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 5px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .era-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      line-height: 1.2;
+      height: auto;
+      text-transform: none;
+    }
+
+    .era-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .era-btn.active {
+      background: rgb(192, 57, 43);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div>
+      <div class="full">
+        <div class="nav" style="background: rgb(192, 57, 43);">
+          <a id="brandLink" class="brand" href="index.html">SpawnMasons</a>
+          <div id="navLinks" style="display:flex;align-items:center;">
+            <a class="nav-link" href="awards.html">Awards</a>
+            <a class="nav-link" href="lodges.html">Lodges</a>
+            <a class="nav-link" href="leaderboard.html">Leaderboard</a>
+            <a class="nav-link" href="spawn.html">Logo</a>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Player Awards</h2>
+          <p>Occasionally we recognize members that go above and beyond in the 2b2t community.</p>
+        </div>
+
+        <div class="awards-page" id="awardsList">
+          <div class="award" data-era="2019-jul">
+            <img alt="medal" src="img/Medal-Of-Honor.png">
+            <div class="award-content">
+              <h1>Breithan <span>03/19/2019</span></h1>
+              <h1>Masonic Medal of Honor</h1>
+              <h2>Reason: <span class="smaller">Creating exceptional map art that's given him accolades in the community and on the subreddit.</span></h2>
+            </div>
+            <img class="mc-head" alt="Breithan" src="img/breithan.png">
+          </div>
+
+          <div class="award" data-era="2019-jul">
+            <img alt="medal" src="img/Medal-Of-Honor.png">
+            <div class="award-content">
+              <h1>l_amp <span>04/02/2019</span></h1>
+              <h1>Masonic Medal of Honor</h1>
+              <h2>Reason: <span class="smaller">Recieved notoriety in the community for creating ban chunks at 0,0 nether.</span></h2>
+            </div>
+            <img class="mc-head" alt="l_amp" src="img/l_amp.png">
+          </div>
+
+          <div class="award" data-era="2019-jul">
+            <img alt="medal" src="img/Medal-Of-Honor.png">
+            <div class="award-content">
+              <h1>ufocrossing <span>05/18/2019</span></h1>
+              <h1>Masonic Medal of Honor</h1>
+              <h2>Reason: <span class="smaller">Spearheading the spawn logo project as well as simultaniously spearheading the largest mapart project.</span></h2>
+            </div>
+            <img id="ufoHead" class="mc-head" alt="ufocrossing" src="img/ufocrossing.png">
+          </div>
+
+          <div class="award" data-era="2019-jul">
+            <img alt="medal" src="img/Medal-Of-Honor.png">
+            <div class="award-content">
+              <h1>Terbin <span>06/08/2019</span></h1>
+              <h1>Masonic Medal of Honor</h1>
+              <h2>Reason: <span class="smaller">For his work in creating and hosting multiple servers for the Spawnmasons. This includes the Mason Archive Server, which contains many past WDLs and historic bases of the masons.</span></h2>
+            </div>
+            <img class="mc-head" alt="Terbin" src="img/terbin.png">
+          </div>
+
+          <div class="award" data-era="2019-nov">
+            <img alt="medal" src="img/Medal-Of-Honor.png">
+            <div class="award-content">
+              <h1><span id="scribbleName">Scribblefoxx</span> <span>08/31/2019</span></h1>
+              <h1>Masonic Medal of Honor</h1>
+              <h2>Reason: <span class="smaller">For creating an elaborate multi-room underground courthouse lodge in order to put every mason on trial. Also for collaborating in creating the finest masonic map art to date specifically for the meeting.</span></h2>
+            </div>
+            <img id="scribbleHead" class="mc-head" alt="Scribblefoxx" src="img/Scribblefoxx.png">
+          </div>
+
+          <div class="award" data-era="2022">
+            <img alt="medal" src="img/Medal-Of-Honor.png">
+            <div class="award-content">
+              <h1>BoomerangVillage <span>12/28/2019</span></h1>
+              <h1>Masonic Medal of Honor</h1>
+              <h2>Reason: <span class="smaller">Creating the '2b2t Party Committee', a subsidiary group to the Spawnmasons, which has created themed Halloween & Christmas bases for 2 years now. Also for maintaining an active group of primarily Spawnmason builders & for letting us hold meetings before coords are released.</span></h2>
+            </div>
+            <img class="mc-head" alt="BoomerangVillage" src="img/boomeranghead.png">
+          </div>
+
+          <div class="award" data-era="2022">
+            <img alt="medal" src="img/Medal-Of-Honor.png">
+            <div class="award-content">
+              <h1>leijurv <span>12/28/2019</span></h1>
+              <h1>Masonic Medal of Honor</h1>
+              <h2>Reason: <span class="smaller">For his work on the Masonic Eclipse, the biggest spawn project in 2b2t's history with 28+ million blocks placed. A notable achievement of this project includes writing custom code into Baritone for Spawnmasons to use, which allowed this feat of engineering to be done in only 8 days.</span></h2>
+            </div>
+            <img class="mc-head" alt="leijurv" src="img/leijurv.png">
+          </div>
+        </div>
+
+        <div class="era-switcher" role="group" aria-label="Awards Version Switcher">
+          <button class="era-btn" data-era="2019-jul">July 2019</button>
+          <button class="era-btn" data-era="2019-nov">Nov 2019</button>
+          <button class="era-btn" data-era="2022">Mar 2022</button>
+          <button class="era-btn active" data-era="2023">2023–2025</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const brandLink = document.getElementById("brandLink");
+      const navLinks = document.getElementById("navLinks");
+      const scribbleName = document.getElementById("scribbleName");
+      const scribbleHead = document.getElementById("scribbleHead");
+      const ufoHead = document.getElementById("ufoHead");
+      const awardCards = document.querySelectorAll("#awardsList .award");
+      const eraButtons = document.querySelectorAll(".era-btn[data-era]");
+
+      const ERAS = {
+        "2019-jul": {
+          brandSize: "1.3rem",
+          links: [
+            { text: "Awards", href: "awards.html" },
+            { text: "Lodges", href: "lodges.html" },
+            { text: "Archive", href: "archives.html" }
+          ],
+          allowed: ["2019-jul"],
+          ufoImg: "img/ufocrossing2019.png",
+          scribbleText: "Scribblefox",
+          scribbleImg: "img/Scribblefoxx2019.png"
+        },
+        "2019-nov": {
+          brandSize: "1.3rem",
+          links: [
+            { text: "Awards", href: "awards.html" },
+            { text: "Lodges", href: "lodges.html" },
+            { text: "Archive", href: "archives.html" }
+          ],
+          allowed: ["2019-jul", "2019-nov"],
+          ufoImg: "img/ufocrossing2019.png",
+          scribbleText: "Scribblefox",
+          scribbleImg: "img/Scribblefoxx2019.png"
+        },
+        "2022": {
+          brandSize: "1rem",
+          links: [
+            { text: "Awards", href: "awards.html" },
+            { text: "Lodges", href: "lodges.html" },
+            { text: "Leaderboard", href: "leaderboard.html" },
+            { text: "Logo", href: "spawn.html" }
+          ],
+          allowed: ["2019-jul", "2019-nov", "2022"],
+          ufoImg: "img/ufocrossing2022.png",
+          scribbleText: "Scribblefoxx",
+          scribbleImg: "img/Scribblefoxx2022.png"
+        },
+        "2023": {
+          brandSize: "1rem",
+          links: [
+            { text: "Awards", href: "awards.html" },
+            { text: "Lodges", href: "lodges.html" },
+            { text: "Leaderboard", href: "leaderboard.html" },
+            { text: "Logo", href: "spawn.html" }
+          ],
+          allowed: ["2019-jul", "2019-nov", "2022"],
+          ufoImg: "img/ufocrossing.png",
+          scribbleText: "Scribblefoxx",
+          scribbleImg: "img/Scribblefoxx.png"
+        }
+      };
+
+      function setAwardsEra(eraKey) {
+        const cfg = ERAS[eraKey] || ERAS["2023"];
+
+        brandLink.style.fontSize = cfg.brandSize;
+        navLinks.innerHTML = cfg.links
+          .map((l) => `<a class="nav-link" href="${l.href}">${l.text}</a>`)
+          .join("");
+
+        ufoHead.src = cfg.ufoImg;
+        scribbleName.textContent = cfg.scribbleText;
+        scribbleHead.src = cfg.scribbleImg;
+        scribbleHead.alt = cfg.scribbleText;
+
+        awardCards.forEach((card) => {
+          const cardEra = card.dataset.era;
+          card.style.display = cfg.allowed.includes(cardEra) ? "flex" : "none";
+        });
+
+        eraButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.era === eraKey);
+        });
+      }
+
+      eraButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setAwardsEra(btn.dataset.era));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>SpawnMasons - Archive</title>
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="stylesheet" href="css/materialize.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    /* W Q4 2019 .brand mial 1.3rem */
+    .archives-page .brand {
+      font-size: 1.3rem;
+    }
+    .cate-link {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div>
+      <div class="full archives-page">
+        <div class="nav" style="background: rgb(192, 57, 43);">
+          <a class="brand" href="index.html">SpawnMasons</a>
+          <a class="nav-link" href="awards.html">Awards</a>
+          <a class="nav-link" href="lodges.html">Lodges</a>
+          <a class="nav-link" href="archives.html">Archive</a>
+        </div>
+        <div class="archive-container">
+          <div class="posts-by-category">
+            <div>
+              <div>
+                <strong>History</strong>
+                <a class="cate-link" href="#use-baritone" onclick="showPost('use-baritone'); return false;">Use Baritone</a>
+              </div>
+              <div>
+                <strong>Builds</strong>
+              </div>
+            </div>
+          </div>
+          <div class="archive-main" id="archive-content">
+            <div class="col-reverse">
+              <div class="post-headers">
+                <a href="#use-baritone" onclick="showPost('use-baritone'); return false;">
+                  <h1>Use Baritone</h1>
+                </a>
+                <a href="#use-baritone" onclick="showPost('use-baritone'); return false;">
+                  <img class="blog-thumb" src="img/61lOMMUvHVL._SX425_.jpg" alt="Use Baritone" />
+                </a>
+                <div>
+                  <h1 id="everyone-needs-to-use-baritone">Everyone needs to use baritone.</h1>
+                  <h2 id="just-do-it">Just do it.</h2>
+                  <ul>
+                    <li>would be cool.</li>
+                  </ul>
+                  <p>Nice.</p>
+                </div>
+                <hr />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showPost(slug) {
+      if (slug === 'use-baritone') {
+        document.getElementById('archive-content').innerHTML = `
+          <div>
+            <p style="margin-top:0;"><a href="archives.html" style="color:#c0392b;">← Back to Archive</a></p>
+            <h1>Use Baritone</h1>
+            <img class="blog-thumb" src="img/61lOMMUvHVL._SX425_.jpg" alt="Use Baritone" />
+            <div>
+              <h1 id="everyone-needs-to-use-baritone">Everyone needs to use baritone.</h1>
+              <h2 id="just-do-it">Just do it.</h2>
+              <ul>
+                <li>would be cool.</li>
+              </ul>
+              <p>Nice.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

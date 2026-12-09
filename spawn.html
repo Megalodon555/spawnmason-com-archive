@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#000000">
+  <link rel="shortcut icon" href="favicon.ico">
+  <title>SpawnMasons - Logo</title>
+  <link href="css/materialize.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body>
+  <div id="root">
+    <div>
+      <div>
+        <div class="nav" style="background: rgb(192, 57, 43);">
+          <a class="brand" href="index.html">SpawnMasons</a>
+          <a class="nav-link" href="awards.html">Awards</a>
+          <a class="nav-link" href="lodges.html">Lodges</a>
+          <a class="nav-link" href="leaderboard.html">Leaderboard</a>
+          <a class="nav-link" href="spawn.html">Logo</a>
+        </div>
+
+        <div style="padding-top: 80px; padding-left: 20px;">
+          <div class="hover-data">
+            <p>X: <span id="coordX">0</span> Z: <span id="coordZ">0</span></p>
+            <p><b>Status: </b> <span id="regStatus"></span></p>
+            <p><b>Player: </b> <span id="regPlayer"></span></p>
+            <p><b>RegionId: </b> <span id="regId"></span></p>
+            <p><b>Timestamp: </b> <span id="regTime"></span></p>
+          </div>
+
+          <canvas id="logoCanvas" height="1036" width="1236"></canvas>
+
+          <p><a href="leaderboard.html">View All DATA and STATISTICS HERE!</a></p>
+          <p style="font-weight: bold; color: black;">Black: Done</p>
+          <p style="font-weight: bold; color: blue;">Blue: In progress</p>
+          <p style="font-weight: bold; color: red;">Red: Claimed</p>
+          <p>One square = 144x144 blocks, or like 20k total.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/moment.min.js"></script>
+  <script src="js/spawn.js"></script>
+</body>
+</html>

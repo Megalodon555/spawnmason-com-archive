@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#000000">
+  <link rel="shortcut icon" href="favicon.ico">
+  <title>SpawnMasons - Goodfellas</title>
+  <link href="css/materialize.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+  <style>
+    .q2-page .nav {
+      position: relative;
+      background: rgb(192, 57, 43);
+    }
+    .q2-page .brand {
+      font-size: 1.3rem;
+      text-shadow: none;
+    }
+    .q2-page .nav-link {
+      text-shadow: none;
+    }
+    .q2-page .section-header {
+      margin-top: 3rem;
+      width: 50rem;
+      height: auto;
+      padding: 1.5rem 1rem;
+    }
+    .q2-page .section-header h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2.5rem;
+    }
+    .q2-page .section-header p {
+      margin: 0;
+      color: rgba(0, 0, 0, 0.7);
+    }
+    .q2-page .player-list {
+      width: 50rem;
+    }
+    .q2-page .player-name {
+      font-size: 1.4rem;
+      margin: 0 0 10px 0;
+    }
+    @media (max-width: 900px) {
+      .q2-page .section-header,
+      .q2-page .player-list {
+        width: 92%;
+      }
+    }
+
+    .era-switcher {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 15, 15, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 5px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .era-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      line-height: 1.2;
+      height: auto;
+      text-transform: none;
+    }
+
+    .era-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .era-btn.active {
+      background: rgb(192, 57, 43);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div>
+      <div class="full q2-page">
+        <div class="nav">
+          <a class="brand" href="index.html">SpawnMasons</a>
+          <a class="nav-link" href="goodfellas.html">Goodfellas</a>
+          <a class="nav-link" href="shitlist.html">Shitlist</a>
+          <a class="nav-link" href="lodges.html">Lodges</a>
+        </div>
+
+        <div class="section-header">
+          <h2>Goodfellas</h2>
+          <p>Trusted players and friends of the SpawnMasons.</p>
+        </div>
+
+        <div class="player-list" id="goodfellasList"></div>
+
+        <div class="era-switcher" role="group" aria-label="Goodfellas Version Switcher">
+          <button class="era-btn" data-era="2019">2019</button>
+          <button class="era-btn active" data-era="2020">2020</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOODFELLAS_2019 = [
+      {"_id":"5c4cd98e6579240016b34cdf","username":"SpawnMason","goodfella":true,"__v":0},
+      {"_id":"5c4cdb286579240016b34ce2","username":"SonEasterZombie","goodfella":true,"__v":0},
+      {"_id":"5c4cdb286579240016b34ce3","username":"CainesLaw","goodfella":true,"__v":0},
+      {"_id":"5c4cdb286579240016b34ce4","username":"jared2013","goodfella":true,"__v":0},
+      {"_id":"5c4cdb286579240016b34ce5","username":"Fit","goodfella":true,"__v":0},
+      {"_id":"5c4cdb286579240016b34ce6","username":"Mc_Ren","goodfella":true,"__v":0},
+      {"_id":"5c4ce9647607f80016c3896d","username":"Babbaj","goodfella":true,"__v":0},
+      {"_id":"5c4e78bab411af0016916aa8","username":"Phi_Phi","goodfella":true,"__v":0},
+      {"_id":"5c4e7907b411af0016916aa9","username":"Breithan","goodfella":true,"__v":0},
+      {"_id":"5c4e7ae9b411af0016916aac","username":"JackTheRippa","goodfella":true,"__v":0},
+      {"_id":"5c4e8f2eb411af0016916abc","username":"Chemical_Paradox","goodfella":true,"__v":0},
+      {"_id":"5c524f010335280016401c18","username":"086","goodfella":true,"__v":0},
+      {"_id":"5c52d99be372990016c277fc","username":"AutismBot","goodfella":true,"__v":0},
+      {"_id":"5c5692b2d1ef050016aebd1d","username":"Namy_McNameface","goodfella":true,"__v":0},
+      {"_id":"5c69e90089bfc10016bb3403","username":"xXbIgdAwG420","goodfella":true,"__v":0},
+      {"_id":"5c69e90f89bfc10016bb3404","username":"IHackedTheTPS","goodfella":true,"__v":0},
+      {"_id":"5d2adf9b5ec75b00167ebecf","username":"Nyroc_","goodfella":true,"__v":0}
+    ];
+
+    const GOODFELLAS_2020 = [
+      ...GOODFELLAS_2019,
+      {"_id":"5df95b1374a1be0016a5fb21","username":"bruh","goodfella":true,"__v":0}
+    ];
+
+    const eraButtons = document.querySelectorAll(".era-btn[data-era]");
+
+    function renderPlayers(players) {
+      const container = document.getElementById("goodfellasList");
+      container.innerHTML = players
+        .map((p) => `<h4 class="player-name">${p.username}</h4>`)
+        .join("");
+    }
+
+    function setEra(eraKey) {
+      renderPlayers(eraKey === "2019" ? GOODFELLAS_2019 : GOODFELLAS_2020);
+      eraButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.era === eraKey);
+      });
+    }
+
+    eraButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setEra(btn.dataset.era));
+    });
+
+    setEra("2020");
+  </script>
+</body>
+</html>

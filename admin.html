@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#000000">
+  <link rel="shortcut icon" href="favicon.ico">
+  <title>SpawnMasons - Admin</title>
+  <link href="css/materialize.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+  <style>
+    .admin-wrapper .brand {
+      font-size: 1.3rem;
+    }
+    .admin-page {
+      padding-top: calc(50px + 1rem);
+      box-sizing: border-box;
+    }
+    .admin-page input:not([type]),
+    .admin-page input[type="text"] {
+      width: 200px;
+      border: 1px solid rgba(0, 0, 0, 0.7);
+      padding: 5px 1rem;
+      height: 18px;
+      border-radius: 4px;
+      margin-right: 5px;
+      background: #fff;
+      box-sizing: content-box;
+      margin-bottom: 0;
+    }
+    .admin-page textarea {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.4);
+      border-radius: 4px;
+      width: 95%;
+      margin-top: 8px;
+    }
+    .post-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="admin-wrapper">
+      <div class="nav" style="background: rgb(192, 57, 43);">
+        <a class="brand" href="index.html">SpawnMasons</a>
+        <a class="nav-link" href="awards.html">Awards</a>
+        <a class="nav-link" href="lodges.html">Lodges</a>
+        <a class="nav-link" href="archives.html">Archive</a>
+      </div>
+
+      <div class="admin-page">
+        <div class="previous-posts">
+          <h1>Previous Posts</h1>
+          <div id="postsList" style="margin-top: 1rem;"></div>
+        </div>
+
+        <div class="admin-main">
+          <div class="create-post">
+            <h1 id="formHeading">Create Post</h1>
+            <div class="category-manager-post">
+              <div class="category-list" id="postCategoryPicker"></div>
+              <div style="width: 80%; text-align: left;">
+                <div style="margin-bottom: 8px;">
+                  <input type="text" id="postTitleInput" placeholder="Post Title" />
+                  <input type="text" id="postThumbInput" placeholder="Thumbnail URL" />
+                  <button class="btn save-post-btn" type="button" onclick="savePost()">Save Post</button>
+                </div>
+                <textarea id="postBodyInput" placeholder="Markdown content..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="manage-categories">
+            <h1>Manage Categories</h1>
+            <div class="category-manager">
+              <div class="category-list" id="categoriesList"></div>
+              <div class="create-new-cat">
+                <input type="text" id="newCatInput" placeholder="New Category Name" />
+                <button class="btn save-post-btn" type="button" onclick="addCategory()">Add Category</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="confirm-delete" id="confirmDeleteModal" style="display: none;">
+        <h3>Confirm Delete</h3>
+        <p id="confirmDeleteText">Are you sure you want to delete this item?</p>
+        <div style="margin-top: 1.5rem; display: flex; gap: 8px;">
+          <button class="btn red" type="button" onclick="confirmDeleteAction()">Delete</button>
+          <button class="btn grey" type="button" onclick="closeDeleteModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CATEGORIES = [
+      { _id: "5d845ba495bfb80016c40158", name: "History", __v: 0 },
+      { _id: "5d845bd695bfb80016c40159", name: "Builds", __v: 0 }
+    ];
+
+    let categories = JSON.parse(localStorage.getItem("sm_admin_cats") || "null") || DEFAULT_CATEGORIES;
+    let posts = JSON.parse(localStorage.getItem("sm_admin_posts") || "null") || [
+      {
+        id: "use-baritone",
+        title: "Use Baritone",
+        category: "History",
+        thumb: "img/61lOMMUvHVL._SX425_.jpg",
+        body: "# Everyone needs to use baritone.\n## Just do it.\n* would be cool.\n\nNice."
+      }
+    ];
+
+    let selectedCategory = categories[0]?.name || "History";
+    let editingPostId = null;
+    let pendingDelete = null;
+
+    function persist() {
+      localStorage.setItem("sm_admin_cats", JSON.stringify(categories));
+      localStorage.setItem("sm_admin_posts", JSON.stringify(posts));
+    }
+
+    function renderAll() {
+      const postsList = document.getElementById("postsList");
+      postsList.innerHTML = posts
+        .map(
+          (p) => `
+          <div class="post-row">
+            <div>
+              <strong>${p.title}</strong>
+              <div style="font-size:0.8rem;color:#666;">${p.category}</div>
+            </div>
+            <div>
+              <span class="edit-post" onclick="editPost('${p.id}')">Edit</span>
+              <span style="color:red;cursor:pointer;" onclick="askDelete('post', '${p.id}', '${p.title}')">Delete</span>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      const picker = document.getElementById("postCategoryPicker");
+      picker.innerHTML = categories
+        .map(
+          (c) => `
+          <div class="category-option ${c.name === selectedCategory ? "selected" : ""}"
+               style="padding: 6px;"
+               onclick="selectCategory('${c.name}')">
+            ${c.name}
+          </div>
+        `
+        )
+        .join("");
+
+      const catList = document.getElementById("categoriesList");
+      catList.innerHTML = categories
+        .map(
+          (c) => `
+          <div class="cate-p" style="padding: 4px 0;">
+            <span class="delete" onclick="askDelete('cat', '${c.name}', '${c.name}')">×</span>
+            <span>${c.name}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function selectCategory(name) {
+      selectedCategory = name;
+      renderAll();
+    }
+
+    function savePost() {
+      const title = document.getElementById("postTitleInput").value.trim();
+      const thumb = document.getElementById("postThumbInput").value.trim();
+      const body = document.getElementById("postBodyInput").value.trim();
+      if (!title) return;
+
+      if (editingPostId) {
+        const idx = posts.findIndex((p) => p.id === editingPostId);
+        if (idx !== -1) {
+          posts[idx] = { ...posts[idx], title, thumb, body, category: selectedCategory };
+        }
+        editingPostId = null;
+        document.getElementById("formHeading").textContent = "Create Post";
+      } else {
+        posts.push({
+          id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+          title,
+          category: selectedCategory,
+          thumb,
+          body
+        });
+      }
+
+      document.getElementById("postTitleInput").value = "";
+      document.getElementById("postThumbInput").value = "";
+      document.getElementById("postBodyInput").value = "";
+      persist();
+      renderAll();
+    }
+
+    function editPost(id) {
+      const post = posts.find((p) => p.id === id);
+      if (!post) return;
+      editingPostId = id;
+      selectedCategory = post.category;
+      document.getElementById("formHeading").textContent = "Edit Post: " + post.title;
+      document.getElementById("postTitleInput").value = post.title;
+      document.getElementById("postThumbInput").value = post.thumb;
+      document.getElementById("postBodyInput").value = post.body;
+      renderAll();
+    }
+
+    function addCategory() {
+      const input = document.getElementById("newCatInput");
+      const name = input.value.trim();
+      if (!name || categories.some((c) => c.name.toLowerCase() === name.toLowerCase())) return;
+      categories.push({ _id: Date.now().toString(16), name, __v: 0 });
+      input.value = "";
+      persist();
+      renderAll();
+    }
+
+    function askDelete(type, id, label) {
+      pendingDelete = { type, id };
+      document.getElementById("confirmDeleteText").textContent = `Delete "${label}"?`;
+      document.getElementById("confirmDeleteModal").style.display = "block";
+    }
+
+    function closeDeleteModal() {
+      pendingDelete = null;
+      document.getElementById("confirmDeleteModal").style.display = "none";
+    }
+
+    function confirmDeleteAction() {
+      if (!pendingDelete) return;
+      if (pendingDelete.type === "post") {
+        posts = posts.filter((p) => p.id !== pendingDelete.id);
+      } else if (pendingDelete.type === "cat") {
+        categories = categories.filter((c) => c.name !== pendingDelete.id);
+      }
+      persist();
+      closeDeleteModal();
+      renderAll();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

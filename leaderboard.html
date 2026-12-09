@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#000000">
+  <link rel="shortcut icon" href="favicon.ico">
+  <title>SpawnMasons - Leaderboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap" rel="stylesheet">
+  <link href="css/materialize.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body>
+  <div id="root">
+    <div>
+      <div class="full">
+        <div class="nav" style="background: rgb(192, 57, 43);">
+          <a class="brand" href="index.html">SpawnMasons</a>
+          <a class="nav-link" href="awards.html">Awards</a>
+          <a class="nav-link" href="lodges.html">Lodges</a>
+          <a class="nav-link" href="leaderboard.html">Leaderboard</a>
+          <a class="nav-link" href="spawn.html">Logo</a>
+        </div>
+
+        <div class="lb-header">
+          <h2>Leaderboard</h2>
+          <p>Includes charts, tables, and other miscellaneous data points.</p>
+        </div>
+
+        <table class="leaderboard-table">
+          <thead class="table-head">
+            <tr>
+              <th>Rank</th>
+              <th>Name</th>
+              <th>Accounts</th>
+              <th>Sections</th>
+              <th>Blocks</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <tr>
+              <th>Loading ...</th>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="progress-bar-con">
+          <svg class="rc-progress-line" viewBox="0 0 100 1" preserveAspectRatio="none">
+            <path class="rc-progress-line-trail" d="M 0.5,0.5 L 99.5,0.5" stroke-linecap="round" stroke="#D9D9D9" stroke-width="1" fill-opacity="0"></path>
+            <path id="progressPath" class="rc-progress-line-path" d="M 0.5,0.5 L 99.5,0.5" stroke-linecap="round" stroke="#27ae60" stroke-width="1" fill-opacity="0" style="stroke-dasharray: 0px, 100px; stroke-dashoffset: 0px; transition: stroke-dashoffset 0.3s, stroke-dasharray 0.3s, stroke 0.3s linear, 0.06s;"></path>
+          </svg>
+        </div>
+
+        <div class="center">
+          <div class="paper-header">
+            <h3 id="onlineStatus">Fetching active players ...</h3>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="paper-header">
+            <h3 id="completedTime">Completed Calculating ...</h3>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="paper-header">
+            <h3 id="averageSpeed">Have averaged Calculating ... blocks placed per second, continuously, since starting Dec. 16th, 2019.</h3>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div>
+            <div class="chart-header">
+              <h2>All Time - Most Blocks Placed</h2>
+            </div>
+            <div class="graph-container" style="padding: 2rem;">
+              <canvas id="chart1"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div>
+            <div class="date-changer">
+              <button id="btnPrevDay" class="date-btn">⇦</button>
+              <button id="btnNextDay" class="date-btn">⇨</button>
+            </div>
+            <div class="top-player"></div>
+            <div>
+              <div class="chart-header">
+                <h2 id="dailyChartTitle">Daily Most Blocks Placed: Dec 25, 2019</h2>
+                <p id="dailyWinnerText"></p>
+              </div>
+              <div class="graph-container" style="padding: 2rem;">
+                <canvas id="chart2"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div>
+            <div class="chart-header">
+              <h2>Total Blocks Placed Per Day</h2>
+            </div>
+            <div class="graph-container" style="padding: 2rem;">
+              <canvas id="chart3"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div>
+            <div class="chart-header">
+              <h2>Total Blocks Placed Per Hour</h2>
+            </div>
+            <div class="graph-container" style="padding: 2rem;">
+              <canvas id="chart4"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="paper-header">
+            <h3><a href="spawn.html">Click to see visualized Logo Online - Includes section data.</a></h3>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="paper-header">
+            <h3><a target="_blank" rel="noopener noreferrer" href="https://eclipse.spawnmason.com">Click to see isomorphic map on the 2b2t world.</a></h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>

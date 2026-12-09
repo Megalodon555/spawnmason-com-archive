@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="theme-color" content="#000000">
+  <link rel="shortcut icon" href="favicon.ico">
+  <title>SpawnMasons</title>
+  <link href="css/materialize.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+  <style>
+    .dashboard {
+      position: relative;
+      overflow: hidden;
+      background-image: none !important;
+      background-color: #111;
+    }
+
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: opacity 0.65s ease-in-out;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .dashboard .hero-title,
+    .dashboard .photo-creds {
+      position: relative;
+      z-index: 2;
+      transition: opacity 0.35s ease-in-out;
+    }
+
+    .dashboard .photo-creds {
+      position: absolute;
+    }
+
+    .fade-text-out {
+      opacity: 0 !important;
+    }
+
+    .era-switcher {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 15, 15, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 5px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .era-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      line-height: 1.2;
+      height: auto;
+      text-transform: none;
+    }
+
+    .era-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .era-btn.active {
+      background: rgb(192, 57, 43);
+      color: #fff;
+    }
+
+    .era-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.18);
+      margin: 0 2px;
+    }
+
+    .era-play-btn {
+      min-width: 30px;
+      text-align: center;
+      font-size: 11px;
+      padding: 6px 8px;
+    }
+
+    .era-play-btn.playing {
+      background: rgba(39, 174, 96, 0.85);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div>
+      <div>
+        <div class="nav">
+          <a id="brandLink" class="brand" href="index.html">SpawnMasons</a>
+          <div id="navLinks" style="display:flex;align-items:center;">
+            <a class="nav-link" href="awards.html">Awards</a>
+            <a class="nav-link" href="lodges.html">Lodges</a>
+            <a class="nav-link" href="leaderboard.html">Leaderboard</a>
+            <a class="nav-link" href="spawn.html">Logo</a>
+          </div>
+        </div>
+
+        <div class="dashboard">
+          <div id="bgLayerA" class="bg-layer" style="opacity: 1;"></div>
+          <div id="bgLayerB" class="bg-layer" style="opacity: 0;"></div>
+
+          <h1 id="heroTitle" class="hero-title">
+            The Royal Order of the SpawnMasons<br> <small>No, you can't join.</small>
+          </h1>
+          <p id="photoCreds" class="photo-creds"><i>"The Country Club of 2b2t"</i></p>
+        </div>
+
+        <div class="era-switcher" role="group" aria-label="Archive Version Switcher">
+          <button class="era-btn" data-era="0">v1 (2019 Q2)</button>
+          <button class="era-btn" data-era="1">v2 (2019 Q4)</button>
+          <button class="era-btn active" data-era="2">v3 (2020)</button>
+          <div class="era-divider"></div>
+          <button id="autoplayBtn" class="era-btn era-play-btn" title="Autoplay slideshow">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const eras = [
+      {
+        bg: "linear-gradient(rgba(0, 0, 0, 0.1), transparent), url('img/cover.png')",
+        titleHtml: "Welcome to SpawnMason.com",
+        credsHtml: "",
+        brandSize: "1.3rem",
+        brandShadow: "none",
+        links: [
+          { text: "Goodfellas", href: "goodfellas.html" },
+          { text: "Shitlist", href: "shitlist.html" },
+          { text: "Lodges", href: "lodges.html" }
+        ]
+      },
+      {
+        bg: "linear-gradient(rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.4)), url('img/desktop.jpg')",
+        titleHtml: "The Royal Order of the SpawnMasons<br> <small>No, you can't join.</small>",
+        credsHtml: "Render by IronException.",
+        brandSize: "1.3rem",
+        brandShadow: "1px 2px 4px rgba(0,0,0,.6)",
+        links: [
+          { text: "Awards", href: "awards.html" },
+          { text: "Lodges", href: "lodges.html" },
+          { text: "Archive", href: "archives.html" }
+        ]
+      },
+      {
+        bg: "linear-gradient(rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.4)), url('img/rfisr1w2xfu41.jpg')",
+        titleHtml: "The Royal Order of the SpawnMasons<br> <small>No, you can't join.</small>",
+        credsHtml: '<i>"The Country Club of 2b2t"</i>',
+        brandSize: "1rem",
+        brandShadow: "1px 2px 4px rgba(0,0,0,.6)",
+        links: [
+          { text: "Awards", href: "awards.html" },
+          { text: "Lodges", href: "lodges.html" },
+          { text: "Leaderboard", href: "leaderboard.html" },
+          { text: "Logo", href: "spawn.html" }
+        ]
+      }
+    ];
+
+    ["img/cover.png", "img/desktop.jpg", "img/rfisr1w2xfu41.jpg"].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+
+    const layerA = document.getElementById("bgLayerA");
+    const layerB = document.getElementById("bgLayerB");
+    const heroTitle = document.getElementById("heroTitle");
+    const photoCreds = document.getElementById("photoCreds");
+    const brandLink = document.getElementById("brandLink");
+    const navLinks = document.getElementById("navLinks");
+    const eraButtons = document.querySelectorAll(".era-btn[data-era]");
+    const autoplayBtn = document.getElementById("autoplayBtn");
+
+    let currentIndex = 2;
+    let activeLayer = "A";
+    let autoplayTimer = null;
+
+    layerA.style.backgroundImage = eras[currentIndex].bg;
+    brandLink.style.fontSize = eras[currentIndex].brandSize;
+    brandLink.style.textShadow = eras[currentIndex].brandShadow;
+
+    function setEra(index) {
+      if (index === currentIndex) return;
+      currentIndex = index;
+      const era = eras[index];
+
+      eraButtons.forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.era) === index);
+      });
+
+      brandLink.style.fontSize = era.brandSize;
+      brandLink.style.textShadow = era.brandShadow;
+      navLinks.innerHTML = era.links
+        .map((l) => `<a class="nav-link" href="${l.href}">${l.text}</a>`)
+        .join("");
+
+      if (activeLayer === "A") {
+        layerB.style.backgroundImage = era.bg;
+        layerB.style.opacity = "1";
+        layerA.style.opacity = "0";
+        activeLayer = "B";
+      } else {
+        layerA.style.backgroundImage = era.bg;
+        layerA.style.opacity = "1";
+        layerB.style.opacity = "0";
+        activeLayer = "A";
+      }
+
+      heroTitle.classList.add("fade-text-out");
+      photoCreds.classList.add("fade-text-out");
+
+      setTimeout(() => {
+        heroTitle.innerHTML = era.titleHtml;
+        photoCreds.innerHTML = era.credsHtml;
+        photoCreds.style.display = era.credsHtml ? "block" : "none";
+
+        heroTitle.classList.remove("fade-text-out");
+        photoCreds.classList.remove("fade-text-out");
+      }, 280);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+      autoplayBtn.textContent = "▶";
+      autoplayBtn.classList.remove("playing");
+    }
+
+    function toggleAutoplay() {
+      if (autoplayTimer) {
+        stopAutoplay();
+      } else {
+        autoplayBtn.textContent = "❚❚";
+        autoplayBtn.classList.add("playing");
+        autoplayTimer = setInterval(() => {
+          const nextIndex = (currentIndex + 1) % eras.length;
+          setEra(nextIndex);
+        }, 5000);
+      }
+    }
+
+    eraButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAutoplay();
+        setEra(Number(btn.dataset.era));
+      });
+    });
+
+    autoplayBtn.addEventListener("click", toggleAutoplay);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        stopAutoplay();
+        setEra((currentIndex + 1) % eras.length);
+      } else if (e.key === "ArrowLeft") {
+        stopAutoplay();
+        setEra((currentIndex - 1 + eras.length) % eras.length);
+      }
+    });
+  </script>
+</body>
+</html>
