@@ -9,7 +9,7 @@
 - Classic: [spawnmason-archive.pages.dev/](https://spawnmason-archive.pages.dev/)
 - Eclipse: [spawnmason-archive.pages.dev/eclipse](https://spawnmason-archive.pages.dev/eclipse)
 
-Archive and rebuild of **[spawnmason.com](spawnmason.com)** (2019–2025) and **eclipse.spawnmason.com** restored from Wayback Machine snapshots.
+Archive and rebuild of **[spawnmason.com](https://spawnmason.com/)** (2019–2025) and **eclipse.spawnmason.com** restored from Wayback Machine snapshots.
 
 # Credits
 - Original Website: SpawnMasons
