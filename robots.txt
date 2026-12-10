@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spawnmason-archive.pages.dev/sitemap.xml
